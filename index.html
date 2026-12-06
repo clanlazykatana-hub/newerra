@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>newera | პრემიუმ AI კრიპტო ტრეიდინგი და VIP საინვესტიციო პლატფორმა</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            brand: ['"Outfit"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Georgian', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated Champagne & Gold Ambient Orbs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.08); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-22px, 20px) scale(1.06); }
+    }
+    .orb-gold {
+      animation: floatSlow 12s ease-in-out infinite;
+    }
+    .orb-champagne {
+      animation: floatReverse 15s ease-in-out infinite;
+    }
+
+    /* Luxury White & Gold Gradients */
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #92400e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-gold-metallic {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 52%, #d97706 100%);
+    }
+    .bg-gold-champagne {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #f59e0b 100%);
+    }
+    .ivory-gold-card {
+      background: radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.24) 0%, transparent 48%),
+                  radial-gradient(circle at 12% 88%, rgba(251, 191, 36, 0.20) 0%, transparent 52%),
+                  linear-gradient(145deg, #ffffff 0%, #fffbeb 55%, #fef3c7 100%);
+    }
+
+    /* Crisp White Glass Surfaces with Golden Rim */
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      box-shadow: 0 10px 30px -10px rgba(180, 83, 9, 0.08);
+    }
+
+    .brand-wordmark {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.04em;
+    }
+
+    /* Subtle Alabaster & Warm Gold Neural Grid */
+    .neural-bg {
+      background-color: #fffdf9;
+      background-image:
+        linear-gradient(rgba(217, 119, 6, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 119, 6, 0.05) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(217, 119, 6, 0.45); border-radius: 9999px; }
+  </style>
+</head>
+<body class="neural-bg text-stone-900 min-h-screen relative overflow-x-hidden">
+
+  <!-- Ambient White & Champagne Gold Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="orb-gold absolute -top-28 -left-24 w-96 h-96 rounded-full bg-amber-300/25 blur-3xl"></div>
+    <div class="orb-champagne absolute top-1/3 -right-28 w-96 h-96 rounded-full bg-yellow-200/35 blur-3xl"></div>
+    <div class="orb-gold absolute -bottom-32 left-1/4 w-96 h-96 rounded-full bg-amber-400/20 blur-3xl"></div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== 1. AUTHENTICATION VIEW ==================== -->
+  <div id="auth-screen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-surface rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-amber-300/60">
+      <!-- Top Support Bar -->
+      <div class="flex items-center justify-between mb-6">
+        <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-bold">
+          <i class="fa-solid fa-sparkles text-amber-500 mr-1"></i> WHITE & GOLD EDITION
+        </span>
+        <a href="https://t.me/newera_suppo" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/80 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-200/80 transition">
+          <i class="fa-brands fa-telegram text-sm text-amber-600"></i> მხარდაჭერა
+        </a>
+      </div>
+
+      <!-- Brand Logo -->
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gold-metallic p-[2px] shadow-lg shadow-amber-400/30">
+          <div class="w-full h-full bg-white rounded-2xl flex items-center justify-center">
+            <i class="fa-solid fa-cube text-2xl text-gradient-gold"></i>
+          </div>
+        </div>
+        <h1 class="text-4xl font-black brand-wordmark text-gradient-gold lowercase">newera</h1>
+        <p class="text-xs text-stone-600 mt-1.5">
+          AI კვანტური ტრეიდინგი და პრემიუმ საინვესტიციო ეკოსისტემა
+        </p>
+      </div>
+
+      <!-- Login / Register Switch -->
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-amber-50 border border-amber-200/80 mb-5">
+        <button id="tab-login" onclick="switchAuthMode('login')"
+          class="py-2.5 text-xs sm:text-sm font-extrabold rounded-xl bg-gold-metallic text-stone-950 shadow transition-all">
+          შესვლა
+        </button>
+        <button id="tab-register" onclick="switchAuthMode('register')"
+          class="py-2.5 text-xs sm:text-sm font-bold rounded-xl text-stone-600 hover:text-stone-950 transition-all">
+          რეგისტრაცია
+        </button>
+      </div>
+
+      <!-- Phone (+995) vs Email Switch -->
+      <div class="grid grid-cols-2 gap-2 mb-5">
+        <button id="method-phone-btn" onclick="switchCredentialType('phone')"
+          class="py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-500 bg-amber-100/80 text-amber-900 transition">
+          <i class="fa-solid fa-mobile-screen mr-1 text-amber-600"></i> ნომრით (+995)
+        </button>
+        <button id="method-email-btn" onclick="switchCredentialType('email')"
+          class="py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-200 bg-white text-stone-500 transition">
+          <i class="fa-solid fa-envelope mr-1"></i> ელ-ფოსტით
+        </button>
+      </div>
+
+      <!-- Auth Form -->
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="phone-input-group">
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">მობილურის ნომერი</label>
+          <div class="flex items-center rounded-2xl border border-amber-300 bg-white overflow-hidden focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-200 transition">
+            <span class="px-3.5 py-3 bg-amber-50 text-amber-800 font-mono font-bold text-sm border-r border-amber-200">
+              🇬🇪 +995
+            </span>
+            <input type="tel" id="auth-phone" placeholder="5XX XX XX XX"
+              class="w-full px-3.5 py-3 bg-transparent text-sm font-mono text-stone-900 outline-none placeholder:text-stone-400" />
+          </div>
+        </div>
+
+        <div id="email-input-group" class="hidden">
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">ელ-ფოსტის მისამართი</label>
+          <div class="flex items-center rounded-2xl border border-amber-300 bg-white overflow-hidden focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-200 transition">
+            <span class="px-3.5 py-3 text-amber-600"><i class="fa-solid fa-at"></i></span>
+            <input type="text" id="auth-email" placeholder="user@newera.ai"
+              class="w-full pr-3.5 py-3 bg-transparent text-sm text-stone-900 outline-none placeholder:text-stone-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">პაროლი</label>
+          <div class="flex items-center rounded-2xl border border-amber-300 bg-white overflow-hidden focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-200 transition">
+            <span class="px-3.5 py-3 text-amber-600"><i class="fa-solid fa-key"></i></span>
+            <input type="password" id="auth-password" placeholder="••••••••" required
+              class="w-full pr-3.5 py-3 bg-transparent text-sm text-stone-900 outline-none placeholder:text-stone-400" />
+          </div>
+        </div>
+
+        <div id="referral-input-group" class="hidden">
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">
+            მოწვევის კოდი <span class="text-stone-400 font-normal">(არჩევითი)</span>
+          </label>
+          <div class="flex items-center rounded-2xl border border-amber-300 bg-white overflow-hidden focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-200 transition">
+            <span class="px-3.5 py-3 text-amber-600"><i class="fa-solid fa-ticket"></i></span>
+            <input type="text" id="auth-referral" placeholder="მაგ: ERA4821 (არასავალდებულო)"
+              class="w-full pr-3.5 py-3 bg-transparent text-sm font-mono text-stone-900 outline-none placeholder:text-stone-400" />
+          </div>
+        </div>
+
+        <button type="submit" id="auth-submit-btn"
+          class="w-full py-3.5 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-sm shadow-lg shadow-amber-400/30 hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <span>სისტემაში შესვლა</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="text-[11px] text-center text-stone-500 mt-5">
+        უსაფრთხოების მიზნით გაიხსნება 4-ციფრიანი Captcha ვერიფიკაციის ფანჯარა.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 4-DIGIT CAPTCHA POP-UP MODAL ==================== -->
+  <div id="captcha-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/45 backdrop-blur-md p-4">
+    <div class="w-full max-w-sm bg-white rounded-[2rem] p-6 border-2 border-amber-400 shadow-2xl text-center">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-600">
+        <i class="fa-solid fa-shield-halved text-xl"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-stone-900">4-ციფრიანი კოდი (Captcha)</h3>
+      <p class="text-xs text-stone-600 mt-1 mb-4">
+        შეიყვანეთ ქვემოთ ნაჩვენები უნიკალური 4-ციფრიანი კოდი
+      </p>
+
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div id="captcha-display"
+          class="px-6 py-3 rounded-2xl bg-amber-50 border border-amber-400 font-mono text-2xl font-extrabold tracking-[0.35em] text-gradient-gold select-none">
+          7394
+        </div>
+        <button type="button" onclick="generateCaptcha()"
+          class="p-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300 transition" title="განახლება">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+
+      <input type="text" id="captcha-input" maxlength="4" inputmode="numeric" placeholder="0000"
+        class="w-full text-center font-mono text-2xl font-bold tracking-[0.4em] py-3 rounded-2xl border-2 border-amber-300 bg-amber-50/40 text-stone-900 outline-none focus:border-amber-500 mb-4" />
+
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeCaptchaModal()"
+          class="flex-1 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition">
+          გაუქმება
+        </button>
+        <button type="button" onclick="verifyCaptchaAndLogin()"
+          class="flex-1 py-3 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-xs shadow-md hover:brightness-105 transition">
+          დადასტურება
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MAIN PLATFORM DASHBOARD ==================== -->
+  <div id="app-screen" class="hidden relative z-10 min-h-screen pb-28">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-xl border-b border-amber-200/80 px-4 py-3 shadow-sm">
+      <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <!-- Brand Logo: newera -->
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('home')">
+          <div class="w-9 h-9 rounded-xl bg-gold-metallic p-[1.5px] shadow shadow-amber-400/30">
+            <div class="w-full h-full bg-white rounded-xl flex items-center justify-center">
+              <i class="fa-solid fa-cube text-amber-600 text-sm"></i>
+            </div>
+          </div>
+          <div>
+            <div class="text-2xl font-black brand-wordmark text-gradient-gold lowercase leading-none">newera</div>
+            <span class="text-[10px] text-amber-700 font-mono font-bold flex items-center gap-1 mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span> AI CORE ONLINE
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center gap-2">
+          <a href="https://t.me/newera_suppo" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-100 transition">
+            <i class="fa-brands fa-telegram text-sm text-amber-600"></i>
+            <span class="hidden sm:inline">საპორტი</span>
+          </a>
+
+          <div onclick="navigateTo('wallet')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-amber-100/80 border border-amber-400 flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-wallet text-amber-700 text-xs"></i>
+            <span id="header-balance" class="font-mono font-extrabold text-xs text-amber-950">0.00 USDT</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="view-home" class="space-y-6">
+        <!-- Luxury White & Metallic Gold Virtual Asset Card -->
+        <div class="ivory-gold-card rounded-[2rem] p-6 sm:p-8 text-stone-900 border-2 border-amber-300/90 shadow-xl shadow-amber-500/10 relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full bg-white/90 border border-amber-300 text-amber-800 text-[11px] font-bold shadow-sm">
+                  <i class="fa-solid fa-microchip mr-1 text-amber-600"></i> NEWERA QUANTUM CARD
+                </span>
+                <span id="home-vip-pill" class="px-2.5 py-1 rounded-full bg-gold-metallic text-stone-950 text-[11px] font-mono font-extrabold shadow-sm">
+                  VIP 0
+                </span>
+              </div>
+              <p class="text-xs font-semibold text-stone-600">ხელმისაწვდომი ბალანსი</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="home-balance" class="text-4xl sm:text-5xl font-mono font-extrabold text-gradient-gold">0.00</span>
+                <span class="text-sm font-extrabold text-amber-700">USDT</span>
+              </div>
+              <p id="home-user-badge" class="text-xs text-stone-600 mt-2 font-mono"></p>
+            </div>
+
+            <!-- 4 Quick Actions: Deposit, Withdraw, Share, Support -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
+              <button onclick="openWalletSubTab('deposit')"
+                class="p-3.5 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-1.5 shadow-md shadow-amber-400/30 hover:brightness-105 transition">
+                <i class="fa-solid fa-arrow-down-long text-base"></i>
+                <span>შეტანა</span>
+              </button>
+
+              <button onclick="openWalletSubTab('withdraw')"
+                class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-400 text-amber-900 font-extrabold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-arrow-up-long text-base text-amber-600"></i>
+                <span>გატანა</span>
+              </button>
+
+              <button onclick="navigateTo('team')"
+                class="p-3.5 rounded-2xl bg-white/90 hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-share-nodes text-base text-amber-600"></i>
+                <span>გაზიარება</span>
+              </button>
+
+              <a href="https://t.me/newera_suppo" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 rounded-2xl bg-white/90 hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-1.5 shadow-sm transition">
+                <i class="fa-brands fa-telegram text-base text-amber-600"></i>
+                <span>მხარდაჭერა</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cycle & Daily Accumulation Footer -->
+          <div class="mt-6 pt-4 border-t border-amber-300/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2 text-stone-700">
+              <i class="fa-solid fa-chart-pie text-amber-600"></i>
+              <span>დღიური დაგროვება:</span>
+              <span id="home-daily-income" class="font-mono font-extrabold text-emerald-700">+0.00 USDT</span>
+              <span class="text-amber-300">|</span>
+              <span class="text-amber-900 font-mono font-bold">3-დღიანი გადახდა: +<span id="home-3day-income">0.00</span> USDT</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-stone-600">00:00 ციკლამდე:</span>
+              <span id="midnight-countdown" class="font-mono font-extrabold px-2.5 py-1 rounded-lg bg-white text-amber-900 border border-amber-300 shadow-sm">00:00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIP Quick-Access Banner -->
+        <div onclick="navigateTo('vip')"
+          class="cursor-pointer group rounded-[2rem] p-5 sm:p-6 bg-white border-2 border-amber-300 hover:border-amber-500 shadow-lg shadow-amber-500/5 transition-all relative overflow-hidden">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gold-metallic text-stone-950 flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition shrink-0">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-lg sm:text-xl font-extrabold text-stone-900">VIP საინვესტიციო პაკეტები</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+                    45 დღე • 3-დღიანი ციკლი
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">
+                  <strong class="text-stone-900">VIP 1 (100 USDT)</strong> — 12$/დღე და <strong class="text-amber-700">36$</strong> ყოველ 3 დღეში • <strong class="text-stone-900">VIP 2 (120 USDT)</strong> — 14$/დღე და <strong class="text-amber-700">42$</strong> ყოველ 3 დღეში!
+                </p>
+                <div class="mt-2 flex items-center gap-3 text-xs font-bold text-amber-700">
+                  <span id="home-active-vips-label"><i class="fa-solid fa-bolt mr-1"></i> აქტიური VIP: 0</span>
+                  <span>•</span>
+                  <span class="underline">გახსნა <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="hidden sm:flex w-11 h-11 rounded-full bg-amber-100 text-amber-800 border border-amber-300 items-center justify-center group-hover:translate-x-1 transition shrink-0">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Key Platform Rules -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="glass-surface rounded-2xl p-4">
+            <span class="text-[11px] text-stone-500">საწყისი VIP 1</span>
+            <div class="text-lg font-mono font-extrabold text-amber-700 mt-1">100 USDT</div>
+            <span class="text-[10px] text-emerald-700 font-bold">36$ ყოველ 3 დღეში</span>
+          </div>
+          <div class="glass-surface rounded-2xl p-4">
+            <span class="text-[11px] text-stone-500">შეტანის საკომისიო</span>
+            <div class="text-lg font-mono font-extrabold text-amber-600 mt-1">4%</div>
+            <span class="text-[10px] text-stone-500">მყისიერი ასახვა</span>
+          </div>
+          <div class="glass-surface rounded-2xl p-4">
+            <span class="text-[11px] text-stone-500">გატანის საკომისიო</span>
+            <div class="text-lg font-mono font-extrabold text-rose-600 mt-1">8%</div>
+            <span class="text-[10px] text-stone-500">TRON (TRC20)</span>
+          </div>
+          <div class="glass-surface rounded-2xl p-4">
+            <span class="text-[11px] text-stone-500">გატანის ციკლი</span>
+            <div class="text-lg font-mono font-extrabold text-stone-900 mt-1">3 დღეში</div>
+            <span class="text-[10px] text-amber-700 font-semibold">ყოველ 72 საათში</span>
+          </div>
+        </div>
+
+        <!-- Live Market Preview -->
+        <div class="glass-surface rounded-[2rem] p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-sm sm:text-base text-stone-900 flex items-center gap-2">
+              <i class="fa-solid fa-wave-square text-amber-600"></i> AI ბაზრის კოტირებები
+            </h3>
+            <button onclick="navigateTo('quotes')" class="text-xs font-bold text-amber-700 hover:underline">ყველა წყვილი</button>
+          </div>
+          <div id="home-quotes-preview" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: TEAM ==================== -->
+      <section id="view-team" class="hidden space-y-5">
+        <div class="glass-surface rounded-[2rem] p-6 border border-amber-300">
+          <h2 class="text-xl font-extrabold text-stone-900 flex items-center gap-2">
+            <i class="fa-solid fa-users text-amber-600"></i> პარტნიორული გუნდი და მოწვევა
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            გაუზიარეთ თქვენი რეფერალური კოდი ან ბმული მეგობრებს და მიიღეთ საკომისიო შემოსავალი 3 დონეზე.
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <span class="text-[11px] text-stone-500">თქვენი მოწვევის კოდი</span>
+              <div class="flex items-center justify-between mt-1">
+                <span id="user-ref-code" class="font-mono font-extrabold text-lg text-amber-800">ERA0000</span>
+                <button onclick="copyTextById('user-ref-code', 'მოწვევის კოდი დაკოპირდა!')"
+                  class="px-3 py-1.5 rounded-xl bg-gold-metallic text-stone-950 text-xs font-extrabold shadow-sm hover:brightness-105 transition">
+                  <i class="fa-regular fa-copy mr-1"></i> კოპირება
+                </button>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <span class="text-[11px] text-stone-500">მოწვევის ბმული</span>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span id="user-ref-link" class="font-mono text-xs text-amber-900 truncate">https://newera.finance/?ref=ERA0000</span>
+                <button onclick="copyTextById('user-ref-link', 'მოწვევის ბმული დაკოპირდა!')"
+                  class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-amber-400 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">
+                  <i class="fa-regular fa-copy mr-1"></i> კოპირება
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mt-5">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-center">
+              <div class="text-xs font-bold text-amber-800">დონე 1 (LV1)</div>
+              <div class="text-2xl font-mono font-extrabold text-stone-900 mt-1">12%</div>
+              <div class="text-[10px] text-stone-500 mt-0.5">პირველი ხაზი</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-center">
+              <div class="text-xs font-bold text-amber-700">დონე 2 (LV2)</div>
+              <div class="text-2xl font-mono font-extrabold text-stone-900 mt-1">5%</div>
+              <div class="text-[10px] text-stone-500 mt-0.5">მეორე ხაზი</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-amber-200 text-center">
+              <div class="text-xs font-bold text-amber-700">დონე 3 (LV3)</div>
+              <div class="text-2xl font-mono font-extrabold text-stone-900 mt-1">2%</div>
+              <div class="text-[10px] text-stone-500 mt-0.5">მესამე ხაზი</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: QUOTES ==================== -->
+      <section id="view-quotes" class="hidden space-y-4">
+        <div class="glass-surface rounded-[2rem] p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-stone-900 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-amber-600"></i> ლაივ კოტირებები (USDT)
+              </h2>
+              <p class="text-xs text-stone-500">newera AI ალგორითმის რეალურ დროში განახლებადი კურსები</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-mono font-bold">LIVE</span>
+          </div>
+          <div id="quotes-full-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: AI WALLET (DEPOSIT 4% & WITHDRAW 3-DAY / 8%) ==================== -->
+      <section id="view-wallet" class="hidden space-y-5">
+        <div class="glass-surface rounded-[2rem] p-6 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-stone-600 font-semibold">AI საფულის ბალანსი</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-mono font-bold">BOT ACTIVE</span>
+            </div>
+            <div class="text-3xl font-mono font-extrabold text-gradient-gold mt-1">
+              <span id="wallet-balance">0.00</span> <span class="text-sm text-amber-700">USDT</span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button id="subtab-deposit-btn" onclick="openWalletSubTab('deposit')"
+              class="px-5 py-2.5 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-xs shadow transition">
+              <i class="fa-solid fa-plus mr-1"></i> შეტანა (4% საკომისიო)
+            </button>
+            <button id="subtab-withdraw-btn" onclick="openWalletSubTab('withdraw')"
+              class="px-5 py-2.5 rounded-2xl bg-white border border-amber-300 text-stone-700 font-extrabold text-xs transition">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> გატანა (8% საკომისიო)
+            </button>
+          </div>
+        </div>
+
+        <!-- DEPOSIT PANEL -->
+        <div id="wallet-deposit-panel" class="glass-surface rounded-[2rem] p-6 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-stone-900 flex items-center gap-2">
+                <i class="fa-solid fa-wallet text-amber-600"></i> ანგარიშის შევსება (დეპოზიტი)
+              </h3>
+              <span class="px-3 py-1 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">
+                შეტანის საკომისიო: 4%
+              </span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1">
+              დააკოპირეთ მისამართი, ჩაწერეთ რაოდენობა და ტრანზაქციის ჰეში (ნებისმიერი ჰეში ავტომატურად ასახავს თანხას ბალანსზე).
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Litecoin -->
+            <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-litecoin-sign text-amber-600"></i> Litecoin (LTC)
+                </span>
+                <button type="button" onclick="copyRawText('LYDxtTKCRPSpEuprisUYPvTkVexWdvo12Z', 'LTC მისამართი დაკოპირდა!')"
+                  class="px-3 py-1 rounded-xl bg-gold-metallic text-stone-950 text-xs font-extrabold shadow-sm hover:brightness-105 transition">
+                  <i class="fa-regular fa-copy mr-1"></i> კოპირება
+                </button>
+              </div>
+              <div class="font-mono text-xs sm:text-sm text-stone-900 break-all select-all">LYDxtTKCRPSpEuprisUYPvTkVexWdvo12Z</div>
+            </div>
+
+            <!-- Bitcoin -->
+            <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+                  <i class="fa-brands fa-bitcoin text-amber-600"></i> Bitcoin (BTC)
+                </span>
+                <button type="button" onclick="copyRawText('1GFe8etwohxA3FA7bNQBjfKnWsoZ3NU8DJ', 'BTC მისამართი დაკოპირდა!')"
+                  class="px-3 py-1 rounded-xl bg-gold-metallic text-stone-950 text-xs font-extrabold shadow-sm hover:brightness-105 transition">
+                  <i class="fa-regular fa-copy mr-1"></i> კოპირება
+                </button>
+              </div>
+              <div class="font-mono text-xs sm:text-sm text-stone-900 break-all select-all">1GFe8etwohxA3FA7bNQBjfKnWsoZ3NU8DJ</div>
+            </div>
+
+            <!-- Tron -->
+            <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-diamond text-amber-600"></i> Tron (TRX / TRC20)
+                </span>
+                <button type="button" onclick="copyRawText('TWC6QDYL2y3HU9WUSNjjswWRMQXb8ixWx9', 'TRX მისამართი დაკოპირდა!')"
+                  class="px-3 py-1 rounded-xl bg-gold-metallic text-stone-950 text-xs font-extrabold shadow-sm hover:brightness-105 transition">
+                  <i class="fa-regular fa-copy mr-1"></i> კოპირება
+                </button>
+              </div>
+              <div class="font-mono text-xs sm:text-sm text-stone-900 break-all select-all">TWC6QDYL2y3HU9WUSNjjswWRMQXb8ixWx9</div>
+            </div>
+          </div>
+
+          <form onsubmit="handleDepositSubmit(event)" class="pt-4 border-t border-amber-200 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">ქსელი</label>
+                <select id="deposit-network"
+                  class="w-full px-4 py-3 rounded-2xl border border-amber-300 bg-white text-stone-900 text-sm font-semibold outline-none focus:border-amber-500">
+                  <option value="TRX">Tron (TRX / TRC20)</option>
+                  <option value="LTC">Litecoin (LTC)</option>
+                  <option value="BTC">Bitcoin (BTC)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">შესატანი რაოდენობა (USDT)</label>
+                <input type="number" id="deposit-amount" oninput="updateDepositFeePreview()" step="0.01" min="1" placeholder="მაგ: 105" required
+                  class="w-full px-4 py-3 rounded-2xl border border-amber-300 bg-white text-stone-900 font-mono text-sm outline-none focus:border-amber-500" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="text-stone-600">შეტანის საკომისიო (4%):</span>
+                <span id="deposit-fee-preview" class="font-mono font-bold text-rose-600 ml-1">0.00 USDT</span>
+              </div>
+              <div>
+                <span class="text-stone-600">ბალანსზე ჩაირიცხება:</span>
+                <span id="deposit-net-preview" class="font-mono font-extrabold text-emerald-700 ml-1">0.00 USDT</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">ტრანზაქციის ჰეში (TxID / Hash)</label>
+              <input type="text" id="deposit-hash" placeholder="ჩაწერეთ ტრანზაქციის ჰეში..." required
+                class="w-full px-4 py-3 rounded-2xl border border-amber-300 bg-white text-stone-900 font-mono text-sm outline-none focus:border-amber-500" />
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-sm shadow-lg shadow-amber-400/30 hover:brightness-105 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>დეპოზიტის დადასტურება</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- WITHDRAW PANEL -->
+        <div id="wallet-withdraw-panel" class="hidden glass-surface rounded-[2rem] p-6 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-stone-900 flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane text-amber-600"></i> თანხის გატანა (TRON / TRX)
+              </h3>
+              <span class="px-3 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold">
+                გატანის საკომისიო: 8%
+              </span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1">
+              თანხის გატანა იხსნება მხოლოდ 3 დღეში ერთხელ (72 საათიანი ციკლით) 8%-იანი საკომისიოთი.
+            </p>
+          </div>
+
+          <div id="withdraw-lock-banner" class="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-200/70 text-amber-800 flex items-center justify-center shrink-0">
+                <i id="withdraw-lock-icon" class="fa-solid fa-hourglass-half"></i>
+              </div>
+              <div>
+                <div id="withdraw-lock-title" class="text-xs font-extrabold text-amber-900">
+                  3-დღიანი გატანის სტატუსი
+                </div>
+                <div id="withdraw-lock-desc" class="text-[11px] text-stone-600 mt-0.5">
+                  გატანა იხსნება ყოველ 3 დღეში (72 საათში).
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <div id="withdraw-countdown" class="font-mono font-extrabold text-sm text-amber-800">72:00:00</div>
+            </div>
+          </div>
+
+          <form onsubmit="handleWithdrawSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">Tron (TRX / TRC20) საფულის მისამართი</label>
+              <input type="text" id="withdraw-address" placeholder="T..." required
+                class="w-full px-4 py-3 rounded-2xl border border-amber-300 bg-white text-stone-900 font-mono text-sm outline-none focus:border-amber-500" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold text-stone-700">გასატანი რაოდენობა (USDT)</label>
+                <button type="button" onclick="fillMaxWithdraw()" class="text-xs font-bold text-amber-700 hover:underline">
+                  მაქსიმუმი
+                </button>
+              </div>
+              <input type="number" id="withdraw-amount" oninput="updateWithdrawFeePreview()" step="0.01" min="1" placeholder="0.00" required
+                class="w-full px-4 py-3 rounded-2xl border border-amber-300 bg-white text-stone-900 font-mono text-sm outline-none focus:border-amber-500" />
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="text-stone-600">გატანის საკომისიო (8%):</span>
+                <span id="withdraw-fee-preview" class="font-mono font-bold text-rose-600 ml-1">0.00 USDT</span>
+              </div>
+              <div>
+                <span class="text-stone-600">საფულეზე დაგერიცხებათ:</span>
+                <span id="withdraw-net-preview" class="font-mono font-extrabold text-emerald-700 ml-1">0.00 USDT</span>
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-sm shadow-lg shadow-amber-400/30 hover:brightness-105 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-money-bill-transfer"></i>
+              <span>თანხის გატანა (TRON)</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: VIP PACKAGES (VIP 1 - VIP 22) ==================== -->
+      <section id="view-vip" class="hidden space-y-5">
+        <div class="glass-surface rounded-[2rem] p-6 border-2 border-amber-300">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold">
+                <i class="fa-solid fa-crown mr-1 text-amber-600"></i> 45-დღიანი VIP კონტრაქტები • 3-დღიანი გადახდა
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-2">VIP საინვესტიციო პაკეტები</h2>
+              <p class="text-xs text-stone-600 mt-1">
+                <strong class="text-stone-900">VIP 1 (100 USDT)</strong> აგროვებს <strong class="text-amber-800">12$/დღე</strong> და იხდის <strong class="text-emerald-700">36$</strong> ყოველ 3 დღეში • <strong class="text-stone-900">VIP 2 (120 USDT)</strong> აგროვებს <strong class="text-amber-800">14$/დღე</strong> და იხდის <strong class="text-emerald-700">42$</strong> ყოველ 3 დღეში.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 shrink-0">
+              <div class="text-[11px] text-stone-600">თქვენი ბალანსი</div>
+              <div id="vip-view-balance" class="font-mono font-extrabold text-lg text-amber-800">0.00 USDT</div>
+              <div class="text-[11px] text-emerald-700 font-mono font-bold mt-0.5">
+                ყოველ 3 დღეში: +<span id="vip-view-3day">0</span> USDT
+              </div>
+            </div>
+          </div>
+
+          <div id="active-vips-section" class="mt-5 pt-4 border-t border-amber-200 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+                <i class="fa-solid fa-bolt mr-1 text-amber-600"></i> აქტიური VIP პაკეტები (3-დღიანი დაგროვება)
+              </h3>
+            </div>
+            <div id="active-vips-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+
+        <div id="vip-packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 6: MINE / PROFILE ==================== -->
+      <section id="view-mine" class="hidden space-y-5">
+        <div class="glass-surface rounded-[2rem] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-amber-300">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gold-metallic p-[2px] shadow-md">
+              <div class="w-full h-full rounded-2xl bg-white flex items-center justify-center text-2xl font-extrabold text-amber-600">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+            </div>
+            <div>
+              <h2 id="profile-identifier" class="text-lg font-extrabold font-mono text-stone-900">+995 5XX XX XX XX</h2>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span id="profile-uid" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-mono font-bold">
+                  UID: 904128
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                  <i class="fa-solid fa-circle-check mr-1"></i> აქტიური
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <a href="https://t.me/newera_suppo" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2.5 rounded-2xl bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs flex items-center gap-1.5 hover:bg-amber-200 transition">
+              <i class="fa-brands fa-telegram text-base text-amber-600"></i> საპორტი (@newera_suppo)
+            </a>
+            <button onclick="logoutUser()"
+              class="px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs flex items-center gap-1.5 hover:bg-rose-100 transition">
+              <i class="fa-solid fa-right-from-bracket"></i> გასვლა
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-surface rounded-[2rem] p-6">
+          <h3 class="text-base font-extrabold text-stone-900 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-amber-600"></i> ტრანზაქციების ისტორია
+          </h3>
+          <div id="transaction-history-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== FLOATING 6-ITEM BOTTOM WHITE & GOLD NAVIGATION ==================== -->
+    <nav class="fixed bottom-3 left-3 right-3 z-40 max-w-3xl mx-auto bg-white/95 backdrop-blur-xl rounded-3xl border-2 border-amber-300 px-2 py-2 shadow-2xl shadow-amber-500/15">
+      <div class="grid grid-cols-6 gap-1">
+        <button onclick="navigateTo('home')" data-nav="home"
+          class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-950 bg-gold-metallic font-extrabold shadow-sm transition">
+          <i class="fa-solid fa-house text-base sm:text-lg"></i>
+          <span class="text-[10px] sm:text-xs font-bold mt-1">მთავარი</span>
+        </button>
+
+        <button onclick="navigateTo('team')" data-nav="team"
+          class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-500 hover:text-amber-700 transition">
+          <i class="fa-solid fa-users text-base sm:text-lg"></i>
+          <span class="text-[10px] sm:text-xs font-bold mt-1">გუნდი</span>
+        </button>
+
+        <button onclick="navigateTo('quotes')" data-nav="quotes"
+          class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-500 hover:text-amber-700 transition">
+          <i class="fa-solid fa-chart-line text-base sm:text-lg"></i>
+          <span class="text-[10px] sm:text-xs font-bold mt-1">კოტირებები</span>
+        </button>
+
+        <button onclick="navigateTo('wallet')" data-nav="wallet"
+          class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-500 hover:text-amber-700 transition">
+          <i class="fa-solid fa-wallet text-base sm:text-lg"></i>
+          <span class="text-[10px] sm:text-xs font-bold mt-1">AI საფულე</span>
+        </button>
+
+        <button onclick="navigateTo('vip')" data-nav="vip"
+          class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-500 hover:text-amber-700 transition relative">
+          <span class="absolute -top-0.5 right-2 sm:right-4 w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+          <i class="fa-solid fa-crown text-base sm:text-lg"></i>
+          <span class="text-[10px] sm:text-xs font-bold mt-1">VIP</span>
+        </button>
+
+        <button onclick="navigateTo('mine')" data-nav="mine"
+          class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-500 hover:text-amber-700 transition">
+          <i class="fa-solid fa-user text-base sm:text-lg"></i>
+          <span class="text-[10px] sm:text-xs font-bold mt-1">პროფილი</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const VIP_PACKAGES = [
+      { level: 1,  price: 100,  daily: 12.00,  payout3Day: 36,  days: 45 },
+      { level: 2,  price: 120,  daily: 14.00,  payout3Day: 42,  days: 45 },
+      { level: 3,  price: 170,  daily: 18.67,  payout3Day: 56,  days: 45 },
+      { level: 4,  price: 230,  daily: 29.67,  payout3Day: 89,  days: 45 },
+      { level: 5,  price: 290,  daily: 35.33,  payout3Day: 106, days: 45 },
+      { level: 6,  price: 340,  daily: 41.00,  payout3Day: 123, days: 45 },
+      { level: 7,  price: 400,  daily: 45.00,  payout3Day: 135, days: 45 },
+      { level: 8,  price: 490,  daily: 49.67,  payout3Day: 149, days: 45 },
+      { level: 9,  price: 550,  daily: 58.33,  payout3Day: 175, days: 45 },
+      { level: 10, price: 620,  daily: 64.00,  payout3Day: 192, days: 45 },
+      { level: 11, price: 720,  daily: 72.00,  payout3Day: 216, days: 45 },
+      { level: 12, price: 800,  daily: 76.33,  payout3Day: 229, days: 45 },
+      { level: 13, price: 890,  daily: 82.33,  payout3Day: 247, days: 45 },
+      { level: 14, price: 990,  daily: 92.33,  payout3Day: 277, days: 45 },
+      { level: 15, price: 1020, daily: 96.00,  payout3Day: 288, days: 45 },
+      { level: 16, price: 1150, daily: 104.00, payout3Day: 312, days: 45 },
+      { level: 17, price: 1250, daily: 109.00, payout3Day: 327, days: 45 },
+      { level: 18, price: 1350, daily: 113.67, payout3Day: 341, days: 45 },
+      { level: 19, price: 1450, daily: 119.67, payout3Day: 359, days: 45 },
+      { level: 20, price: 1550, daily: 125.67, payout3Day: 377, days: 45 },
+      { level: 21, price: 1650, daily: 130.67, payout3Day: 392, days: 45 },
+      { level: 22, price: 1750, daily: 135.67, payout3Day: 407, days: 45 }
+    ];
+
+    const DEPOSIT_FEE_RATE = 0.04;
+    const WITHDRAW_FEE_RATE = 0.08;
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+
+    const CRYPTO_QUOTES = [
+      { symbol: 'BTC', name: 'Bitcoin',  price: 96840.50, change: +4.12, icon: 'fa-brands fa-bitcoin', color: 'text-amber-600' },
+      { symbol: 'ETH', name: 'Ethereum', price: 3542.10,  change: +2.89, icon: 'fa-brands fa-ethereum', color: 'text-amber-700' },
+      { symbol: 'TRX', name: 'TRON',     price: 0.2685,   change: +6.45, icon: 'fa-solid fa-diamond', color: 'text-amber-600' },
+      { symbol: 'LTC', name: 'Litecoin', price: 126.40,   change: +2.34, icon: 'fa-solid fa-litecoin-sign', color: 'text-amber-700' },
+      { symbol: 'SOL', name: 'Solana',   price: 231.80,   change: +4.55, icon: 'fa-solid fa-bolt', color: 'text-amber-600' },
+      { symbol: 'TON', name: 'Toncoin',  price: 6.54,     change: -0.42, icon: 'fa-solid fa-paper-plane', color: 'text-amber-700' }
+    ];
+
+    let authMode = 'login';
+    let credentialType = 'phone';
+    let generatedCaptcha = '0000';
+    let pendingAuthPayload = null;
+    let currentUser = null;
+
+    const STORAGE_USERS_KEY = 'newera_v2_users';
+    const STORAGE_SESSION_KEY = 'newera_v2_session';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      restoreSession();
+      renderVIPGrid();
+      renderQuotes();
+      setInterval(updateRealTimeTimers, 1000);
+      setInterval(simulateLiveQuotes, 3500);
+    });
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-white border-amber-400 text-stone-900',
+        error: 'bg-white border-rose-400 text-rose-900',
+        info: 'bg-amber-50 border-amber-400 text-amber-950'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-600',
+        error: 'fa-circle-exclamation text-rose-600',
+        info: 'fa-circle-info text-amber-600'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-2 shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const loginTab = document.getElementById('tab-login');
+      const regTab = document.getElementById('tab-register');
+      const refGroup = document.getElementById('referral-input-group');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'login') {
+        loginTab.className = 'py-2.5 text-xs sm:text-sm font-extrabold rounded-xl bg-gold-metallic text-stone-950 shadow transition-all';
+        regTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl text-stone-600 hover:text-stone-950 transition-all';
+        refGroup.classList.add('hidden');
+        submitBtn.innerHTML = '<span>სისტემაში შესვლა</span><i class="fa-solid fa-arrow-right"></i>';
+      } else {
+        regTab.className = 'py-2.5 text-xs sm:text-sm font-extrabold rounded-xl bg-gold-metallic text-stone-950 shadow transition-all';
+        loginTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl text-stone-600 hover:text-stone-950 transition-all';
+        refGroup.classList.remove('hidden');
+        submitBtn.innerHTML = '<span>რეგისტრაცია და შესვლა</span><i class="fa-solid fa-user-plus"></i>';
+      }
+    }
+
+    function switchCredentialType(type) {
+      credentialType = type;
+      const phoneBtn = document.getElementById('method-phone-btn');
+      const emailBtn = document.getElementById('method-email-btn');
+      const phoneGroup = document.getElementById('phone-input-group');
+      const emailGroup = document.getElementById('email-input-group');
+
+      if (type === 'phone') {
+        phoneBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-500 bg-amber-100/80 text-amber-900 transition';
+        emailBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-200 bg-white text-stone-500 transition';
+        phoneGroup.classList.remove('hidden');
+        emailGroup.classList.add('hidden');
+      } else {
+        emailBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-500 bg-amber-100/80 text-amber-900 transition';
+        phoneBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-200 bg-white text-stone-500 transition';
+        emailGroup.classList.remove('hidden');
+        phoneGroup.classList.add('hidden');
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      let identifier = '';
+      if (credentialType === 'phone') {
+        const rawPhone = document.getElementById('auth-phone').value.trim().replace(/\s+/g, '');
+        if (!rawPhone || rawPhone.length < 6) {
+          showToast('გთხოვთ შეიყვანოთ სწორი ტელეფონის ნომერი (+995)', 'error');
+          return;
+        }
+        identifier = '+995 ' + rawPhone;
+      } else {
+        const rawEmail = document.getElementById('auth-email').value.trim();
+        if (!rawEmail) {
+          showToast('გთხოვთ შეიყვანოთ ელ-ფოსტა', 'error');
+          return;
+        }
+        identifier = rawEmail;
+      }
+
+      const password = document.getElementById('auth-password').value.trim();
+      if (!password) {
+        showToast('გთხოვთ შეიყვანოთ პაროლი', 'error');
+        return;
+      }
+
+      pendingAuthPayload = {
+        mode: authMode,
+        identifier,
+        password,
+        referral: document.getElementById('auth-referral').value.trim()
+      };
+      openCaptchaModal();
+    }
+
+    function generateCaptcha() {
+      generatedCaptcha = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('captcha-display').textContent = generatedCaptcha;
+      document.getElementById('captcha-input').value = '';
+    }
+
+    function openCaptchaModal() {
+      generateCaptcha();
+      const modal = document.getElementById('captcha-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('captcha-input').focus(), 100);
+    }
+
+    function closeCaptchaModal() {
+      const modal = document.getElementById('captcha-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyCaptchaAndLogin() {
+      const entered = document.getElementById('captcha-input').value.trim();
+      if (entered !== generatedCaptcha) {
+        showToast('არასწორი 4-ციფრიანი კოდი! სცადეთ თავიდან.', 'error');
+        generateCaptcha();
+        return;
+      }
+      closeCaptchaModal();
+      completeAuthentication(pendingAuthPayload);
+    }
+
+    function getAllUsers() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || {}; } catch { return {}; }
+    }
+
+    function saveUserRecord(userObj) {
+      const users = getAllUsers();
+      users[userObj.identifier] = userObj;
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+      localStorage.setItem(STORAGE_SESSION_KEY, userObj.identifier);
+      currentUser = userObj;
+    }
+
+    function completeAuthentication(payload) {
+      const users = getAllUsers();
+      let user = users[payload.identifier];
+      if (!user) {
+        user = {
+          uid: Math.floor(100000 + Math.random() * 900000),
+          identifier: payload.identifier,
+          password: payload.password,
+          invitedBy: payload.referral || null,
+          myReferralCode: 'ERA' + Math.floor(1000 + Math.random() * 9000),
+          balance: 0.00,
+          cycleAnchorAt: null,
+          purchasedVips: [],
+          transactions: [
+            {
+              id: Date.now(),
+              type: 'system',
+              title: 'ანგარიშის რეგისტრაცია (newera)',
+              amount: 0,
+              note: 'საწყისი ბალანსი: 0.00 USDT',
+              timestamp: Date.now()
+            }
+          ]
+        };
+        showToast('რეგისტრაცია წარმატებით დასრულდა! ბალანსი: 0.00 USDT', 'success');
+      } else {
+        showToast('მოგესალმებით newera-ს ტერმინალში!', 'success');
+      }
+      saveUserRecord(user);
+      processDailyVIPAccruals();
+      enterDashboard();
+    }
+
+    function restoreSession() {
+      const activeId = localStorage.getItem(STORAGE_SESSION_KEY);
+      if (!activeId) return;
+      const users = getAllUsers();
+      if (users[activeId]) {
+        currentUser = users[activeId];
+        processDailyVIPAccruals();
+        enterDashboard();
+      }
+    }
+
+    function enterDashboard() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      refreshAllUI();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      currentUser = null;
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('თქვენ გამოხვედით სისტემიდან', 'info');
+    }
+
+    function navigateTo(tabName) {
+      ['home', 'team', 'quotes', 'wallet', 'vip', 'mine'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== tabName);
+      });
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === tabName;
+        btn.className = isTarget
+          ? 'nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-950 bg-gold-metallic font-extrabold shadow-sm transition relative'
+          : 'nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-stone-500 hover:text-amber-700 transition relative';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      refreshAllUI();
+    }
+
+    function openWalletSubTab(subTab) {
+      navigateTo('wallet');
+      const depPanel = document.getElementById('wallet-deposit-panel');
+      const witPanel = document.getElementById('wallet-withdraw-panel');
+      const depBtn = document.getElementById('subtab-deposit-btn');
+      const witBtn = document.getElementById('subtab-withdraw-btn');
+
+      if (subTab === 'deposit') {
+        depPanel.classList.remove('hidden');
+        witPanel.classList.add('hidden');
+        depBtn.className = 'px-5 py-2.5 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-xs shadow transition';
+        witBtn.className = 'px-5 py-2.5 rounded-2xl bg-white border border-amber-300 text-stone-700 font-extrabold text-xs transition';
+      } else {
+        witPanel.classList.remove('hidden');
+        depPanel.classList.add('hidden');
+        witBtn.className = 'px-5 py-2.5 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-xs shadow transition';
+        depBtn.className = 'px-5 py-2.5 rounded-2xl bg-white border border-amber-300 text-stone-700 font-extrabold text-xs transition';
+      }
+    }
+
+    function updateDepositFeePreview() {
+      const raw = parseFloat(document.getElementById('deposit-amount').value);
+      const feeEl = document.getElementById('deposit-fee-preview');
+      const netEl = document.getElementById('deposit-net-preview');
+      if (isNaN(raw) || raw <= 0) {
+        feeEl.textContent = '0.00 USDT';
+        netEl.textContent = '0.00 USDT';
+        return;
+      }
+      const fee = Number((raw * DEPOSIT_FEE_RATE).toFixed(2));
+      const net = Number((raw - fee).toFixed(2));
+      feeEl.textContent = `-${fee.toFixed(2)} USDT`;
+      netEl.textContent = `${net.toFixed(2)} USDT`;
+    }
+
+    function handleDepositSubmit(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const network = document.getElementById('deposit-network').value;
+      const grossAmount = parseFloat(document.getElementById('deposit-amount').value);
+      const hash = document.getElementById('deposit-hash').value.trim();
+
+      if (isNaN(grossAmount) || grossAmount <= 0 || !hash) {
+        showToast('გთხოვთ შეავსოთ რაოდენობა და ტრანზაქციის ჰეში', 'error');
+        return;
+      }
+
+      const feeAmount = Number((grossAmount * DEPOSIT_FEE_RATE).toFixed(2));
+      const netCredited = Number((grossAmount - feeAmount).toFixed(2));
+
+      currentUser.balance = Number((currentUser.balance + netCredited).toFixed(2));
+      if (!currentUser.cycleAnchorAt) currentUser.cycleAnchorAt = Date.now();
+
+      currentUser.transactions.unshift({
+        id: Date.now(),
+        type: 'deposit',
+        title: `დეპოზიტი (${network})`,
+        amount: +netCredited,
+        note: `შეტანილი: ${grossAmount.toFixed(2)}$ | 4% საკომისიო: -${feeAmount.toFixed(2)}$`,
+        timestamp: Date.now()
+      });
+
+      saveUserRecord(currentUser);
+      document.getElementById('deposit-amount').value = '';
+      document.getElementById('deposit-hash').value = '';
+      updateDepositFeePreview();
+      refreshAllUI();
+      showToast(`ჩაირიცხა +${netCredited.toFixed(2)} USDT (4% საკომისიო: ${feeAmount.toFixed(2)} USDT)`, 'success');
+    }
+
+    function renderVIPGrid() {
+      const grid = document.getElementById('vip-packages-grid');
+      if (!grid) return;
+      grid.innerHTML = VIP_PACKAGES.map(pkg => {
+        const total45DayReturn = pkg.payout3Day * 15;
+        return `
+          <div class="bg-white rounded-[1.75rem] p-5 border-2 border-amber-200 hover:border-amber-400 shadow-md shadow-amber-500/5 transition flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center font-extrabold text-sm">
+                  <i class="fa-solid fa-crown"></i>
+                </span>
+                <div>
+                  <h3 class="font-extrabold text-base text-stone-900">VIP ${pkg.level}</h3>
+                  <span class="text-[11px] text-stone-500">ვადა: ${pkg.days} დღე</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-mono font-extrabold text-xs">
+                +${pkg.payout3Day} USDT / 3 დღე
+              </span>
+            </div>
+
+            <div class="space-y-2 my-3 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs">
+              <div class="flex justify-between">
+                <span class="text-stone-600">ფასი:</span>
+                <span class="font-mono font-extrabold text-amber-800">${pkg.price} USDT</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-stone-600">დღიური დაგროვება:</span>
+                <span class="font-mono font-bold text-stone-900">${pkg.daily.toFixed(2)} USDT / დღე</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-stone-600">გადახდა ყოველ 3 დღეში:</span>
+                <span class="font-mono font-extrabold text-emerald-700">${pkg.payout3Day} USDT</span>
+              </div>
+              <div class="flex justify-between pt-1 border-t border-amber-200">
+                <span class="text-stone-600">სრული მოგება (45 დღე):</span>
+                <span class="font-mono font-extrabold text-amber-800">${total45DayReturn} USDT</span>
+              </div>
+            </div>
+
+            <button onclick="buyVIPPackage(${pkg.level})"
+              class="w-full py-3 rounded-2xl bg-gold-metallic text-stone-950 font-extrabold text-xs shadow hover:brightness-105 active:scale-[0.99] transition">
+              VIP ${pkg.level} გააქტიურება (${pkg.price} USDT)
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buyVIPPackage(level) {
+      if (!currentUser) return;
+      const pkg = VIP_PACKAGES.find(p => p.level === level);
+      if (!pkg) return;
+
+      if (currentUser.balance < pkg.price) {
+        showToast(`არასაკმარისი ბალანსი! საჭიროა ${pkg.price} USDT`, 'error');
+        return;
+      }
+
+      currentUser.balance = Number((currentUser.balance - pkg.price).toFixed(2));
+      if (!currentUser.cycleAnchorAt) currentUser.cycleAnchorAt = Date.now();
+
+      currentUser.purchasedVips.push({
+        id: 'vip_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        level: pkg.level,
+        price: pkg.price,
+        daily: pkg.daily,
+        payout3Day: pkg.payout3Day,
+        days: pkg.days,
+        daysPaid: 0,
+        cycleDayCount: 0,
+        accumulatedInCycle: 0,
+        purchasedAt: Date.now(),
+        lastCreditedDateStr: getLocalDateKey(new Date())
+      });
+
+      currentUser.transactions.unshift({
+        id: Date.now(),
+        type: 'vip_buy',
+        title: `VIP ${pkg.level} პაკეტის შეძენა`,
+        amount: -pkg.price,
+        note: `დღეში ${pkg.daily.toFixed(2)}$ • ყოველ 3 დღეში ${pkg.payout3Day}$`,
+        timestamp: Date.now()
+      });
+
+      saveUserRecord(currentUser);
+      refreshAllUI();
+      showToast(`VIP ${pkg.level} გააქტიურდა! ყოველ მე-3 დღეს დაგერიცხებათ ${pkg.payout3Day} USDT!`, 'success');
+    }
+
+    function getLocalDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function advanceVIPDays(numDays) {
+      if (!currentUser || !Array.isArray(currentUser.purchasedVips)) return 0;
+      let totalReleased = 0;
+
+      currentUser.purchasedVips.forEach(vip => {
+        if (vip.daysPaid >= vip.days) return;
+        for (let i = 0; i < numDays; i++) {
+          if (vip.daysPaid >= vip.days) break;
+          vip.daysPaid += 1;
+          vip.cycleDayCount = (vip.cycleDayCount || 0) + 1;
+
+          if (vip.cycleDayCount < 3) {
+            vip.accumulatedInCycle = Number(((vip.accumulatedInCycle || 0) + vip.daily).toFixed(2));
+          } else {
+            const payout = vip.payout3Day;
+            currentUser.balance = Number((currentUser.balance + payout).toFixed(2));
+            totalReleased = Number((totalReleased + payout).toFixed(2));
+            currentUser.transactions.unshift({
+              id: Date.now() + Math.floor(Math.random() * 9999),
+              type: '3day_payout',
+              title: `VIP ${vip.level} 3-დღიანი გადახდა`,
+              amount: +payout,
+              note: `3 დღის დაგროვილი მოგება (${vip.daysPaid}/${vip.days} დღე)`,
+              timestamp: Date.now()
+            });
+            vip.cycleDayCount = 0;
+            vip.accumulatedInCycle = 0;
+          }
+        }
+      });
+      return totalReleased;
+    }
+
+    function processDailyVIPAccruals() {
+      if (!currentUser || !Array.isArray(currentUser.purchasedVips)) return;
+      const todayKey = getLocalDateKey(new Date());
+      let anyUpdated = false;
+      let totalPaid = 0;
+
+      currentUser.purchasedVips.forEach(vip => {
+        if (vip.daysPaid >= vip.days) return;
+        if (!vip.lastCreditedDateStr) {
+          vip.lastCreditedDateStr = todayKey;
+          anyUpdated = true;
+          return;
+        }
+        const lastDate = new Date(vip.lastCreditedDateStr + 'T00:00:00');
+        const currentMidnight = new Date(todayKey + 'T00:00:00');
+        const diffDays = Math.floor((currentMidnight - lastDate) / (1000 * 60 * 60 * 24));
+        if (diffDays > 0) {
+          const backup = currentUser.purchasedVips;
+          currentUser.purchasedVips = [vip];
+          totalPaid += advanceVIPDays(diffDays);
+          currentUser.purchasedVips = backup;
+          vip.lastCreditedDateStr = todayKey;
+          anyUpdated = true;
+        }
+      });
+
+      if (anyUpdated) {
+        saveUserRecord(currentUser);
+        if (totalPaid > 0) showToast(`3-დღიანი VIP გადახდა დაირიცხა: +${totalPaid.toFixed(2)} USDT!`, 'success');
+        refreshAllUI();
+      }
+    }
+
+    function getWithdrawUnlockInfo() {
+      if (!currentUser || !currentUser.cycleAnchorAt) {
+        return { unlocked: false, remainingMs: THREE_DAYS_MS };
+      }
+      const elapsed = Date.now() - currentUser.cycleAnchorAt;
+      if (elapsed >= THREE_DAYS_MS) return { unlocked: true, remainingMs: 0 };
+      return { unlocked: false, remainingMs: THREE_DAYS_MS - elapsed };
+    }
+
+    function fillMaxWithdraw() {
+      if (!currentUser) return;
+      document.getElementById('withdraw-amount').value = currentUser.balance.toFixed(2);
+      updateWithdrawFeePreview();
+    }
+
+    function updateWithdrawFeePreview() {
+      const raw = parseFloat(document.getElementById('withdraw-amount').value);
+      const feeEl = document.getElementById('withdraw-fee-preview');
+      const netEl = document.getElementById('withdraw-net-preview');
+      if (isNaN(raw) || raw <= 0) {
+        feeEl.textContent = '0.00 USDT';
+        netEl.textContent = '0.00 USDT';
+        return;
+      }
+      const fee = Number((raw * WITHDRAW_FEE_RATE).toFixed(2));
+      const net = Number((raw - fee).toFixed(2));
+      feeEl.textContent = `-${fee.toFixed(2)} USDT`;
+      netEl.textContent = `${net.toFixed(2)} USDT`;
+    }
+
+    function handleWithdrawSubmit(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      if (!getWithdrawUnlockInfo().unlocked) {
+        showToast('თანხის გატანა შესაძლებელია მხოლოდ 3 დღეში ერთხელ (72 საათი)!', 'error');
+        return;
+      }
+
+      const address = document.getElementById('withdraw-address').value.trim();
+      const amount = parseFloat(document.getElementById('withdraw-amount').value);
+
+      if (!address || address.length < 10) {
+        showToast('გთხოვთ შეიყვანოთ სწორი Tron (TRX) საფულის მისამართი', 'error');
+        return;
+      }
+      if (isNaN(amount) || amount <= 0 || amount > currentUser.balance) {
+        showToast('არასწორი რაოდენობა ან არასაკმარისი ბალანსი!', 'error');
+        return;
+      }
+
+      const feeAmount = Number((amount * WITHDRAW_FEE_RATE).toFixed(2));
+      const netReceived = Number((amount - feeAmount).toFixed(2));
+
+      currentUser.balance = Number((currentUser.balance - amount).toFixed(2));
+      currentUser.cycleAnchorAt = Date.now();
+
+      currentUser.transactions.unshift({
+        id: Date.now(),
+        type: 'withdraw',
+        title: 'თანხის გატანა (TRON TRX)',
+        amount: -amount,
+        note: `მიღებული: ${netReceived.toFixed(2)}$ | 8% საკომისიო: -${feeAmount.toFixed(2)}$`,
+        timestamp: Date.now()
+      });
+
+      saveUserRecord(currentUser);
+      document.getElementById('withdraw-amount').value = '';
+      document.getElementById('withdraw-address').value = '';
+      updateWithdrawFeePreview();
+      refreshAllUI();
+      showToast(`გატანილია ${amount.toFixed(2)} USDT (მიიღებთ ${netReceived.toFixed(2)} USDT)!`, 'success');
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateRealTimeTimers() {
+      const now = new Date();
+      const nextMidnight = new Date(now);
+      nextMidnight.setHours(24, 0, 0, 0);
+      const msToMidnight = nextMidnight - now;
+
+      const midnightEl = document.getElementById('midnight-countdown');
+      if (midnightEl) midnightEl.textContent = formatDuration(msToMidnight);
+      if (msToMidnight <= 1000 && currentUser) processDailyVIPAccruals();
+
+      if (currentUser) {
+        const info = getWithdrawUnlockInfo();
+        const banner = document.getElementById('withdraw-lock-banner');
+        const titleEl = document.getElementById('withdraw-lock-title');
+        const descEl = document.getElementById('withdraw-lock-desc');
+        const countEl = document.getElementById('withdraw-countdown');
+        const iconEl = document.getElementById('withdraw-lock-icon');
+
+        if (banner && titleEl && descEl && countEl) {
+          if (info.unlocked) {
+            banner.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+            iconEl.className = 'fa-solid fa-lock-open text-emerald-700';
+            titleEl.className = 'text-xs font-extrabold text-emerald-800';
+            titleEl.textContent = '3-დღიანი გატანის ფანჯარა გახსნილია';
+            descEl.textContent = 'შეგიძლიათ გაიტანოთ თანხა Tron მისამართზე (8% საკომისიო).';
+            countEl.className = 'font-mono font-extrabold text-xs text-emerald-700';
+            countEl.textContent = 'აქტიური';
+          } else {
+            banner.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+            iconEl.className = 'fa-solid fa-hourglass-half text-amber-800';
+            titleEl.className = 'text-xs font-extrabold text-amber-900';
+            titleEl.textContent = 'გატანა იხსნება მხოლოდ 3 დღეში';
+            descEl.textContent = '3-დღიანი ციკლის გასვლის შემდეგ გატანა ავტომატურად გაიხსნება.';
+            countEl.className = 'font-mono font-extrabold text-sm text-amber-800';
+            countEl.textContent = formatDuration(info.remainingMs);
+          }
+        }
+      }
+    }
+
+    function refreshAllUI() {
+      if (!currentUser) return;
+      const balStr = currentUser.balance.toFixed(2);
+      document.getElementById('header-balance').textContent = `${balStr} USDT`;
+      document.getElementById('home-balance').textContent = balStr;
+      document.getElementById('wallet-balance').textContent = balStr;
+      document.getElementById('vip-view-balance').textContent = `${balStr} USDT`;
+
+      document.getElementById('home-user-badge').textContent = `ანგარიში: ${currentUser.identifier} • UID: ${currentUser.uid}`;
+      document.getElementById('profile-identifier').textContent = currentUser.identifier;
+      document.getElementById('profile-uid').textContent = `UID: ${currentUser.uid}`;
+      document.getElementById('user-ref-code').textContent = currentUser.myReferralCode;
+      document.getElementById('user-ref-link').textContent = `https://newera.finance/?ref=${currentUser.myReferralCode}`;
+
+      const activeVips = currentUser.purchasedVips.filter(v => v.daysPaid < v.days);
+      const maxLevel = activeVips.length > 0 ? Math.max(...activeVips.map(v => v.level)) : 0;
+      document.getElementById('home-vip-pill').textContent = `VIP ${maxLevel}`;
+
+      const totalDaily = activeVips.reduce((sum, v) => sum + v.daily, 0);
+      const total3Day = activeVips.reduce((sum, v) => sum + v.payout3Day, 0);
+
+      document.getElementById('home-daily-income').textContent = `+${totalDaily.toFixed(2)} USDT`;
+      document.getElementById('home-3day-income').textContent = total3Day.toFixed(2);
+      document.getElementById('home-active-vips-label').innerHTML = `<i class="fa-solid fa-bolt mr-1"></i> აქტიური VIP: ${activeVips.length}`;
+      document.getElementById('vip-view-3day').textContent = total3Day;
+
+      const activeSection = document.getElementById('active-vips-section');
+      const activeList = document.getElementById('active-vips-list');
+      if (activeVips.length > 0) {
+        activeSection.classList.remove('hidden');
+        activeList.innerHTML = activeVips.map(v => {
+          const step = v.cycleDayCount || 0;
+          const acc = (v.accumulatedInCycle || 0).toFixed(2);
+          const pct = Math.round((step / 3) * 100);
+          return `
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 space-y-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-extrabold text-sm text-amber-900">VIP ${v.level}</span>
+                  <span class="text-[11px] text-stone-500 ml-2">(${v.daysPaid}/${v.days} დღე)</span>
+                </div>
+                <span class="font-mono text-xs font-extrabold text-emerald-700">+${v.payout3Day} USDT / 3 დღე</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-stone-600">ციკლი: <strong>${step} / 3 დღე</strong></span>
+                <span class="font-mono font-bold text-amber-800">დაგროვილი: ${acc} / ${v.payout3Day} USDT</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-amber-200/70 overflow-hidden">
+                <div class="h-full bg-gold-metallic transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        activeSection.classList.add('hidden');
+      }
+
+      const txList = document.getElementById('transaction-history-list');
+      if (txList) {
+        txList.innerHTML = currentUser.transactions.map(tx => {
+          const isPositive = tx.amount > 0;
+          const isZero = tx.amount === 0;
+          const amountColor = isZero ? 'text-stone-400' : (isPositive ? 'text-emerald-700' : 'text-rose-600');
+          const prefix = isPositive ? '+' : '';
+          const dateFormatted = new Date(tx.timestamp).toLocaleString('ka-GE', {
+            month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+          return `
+            <div class="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-stone-900">${tx.title}</div>
+                <div class="text-[11px] text-stone-500 mt-0.5">${tx.note} • ${dateFormatted}</div>
+              </div>
+              <div class="font-mono font-extrabold text-xs sm:text-sm ${amountColor} shrink-0">
+                ${isZero ? '0.00' : prefix + tx.amount.toFixed(2)} USDT
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      updateRealTimeTimers();
+    }
+
+    function simulateLiveQuotes() {
+      CRYPTO_QUOTES.forEach(coin => {
+        const deltaPercent = (Math.random() - 0.48) * 0.45;
+        coin.price = Number((coin.price * (1 + deltaPercent / 100)).toFixed(coin.price < 1 ? 4 : 2));
+        coin.change = Number((coin.change + deltaPercent * 0.3).toFixed(2));
+      });
+      renderQuotes();
+    }
+
+    function renderQuotes() {
+      const homePreview = document.getElementById('home-quotes-preview');
+      const fullList = document.getElementById('quotes-full-list');
+      const buildRow = (coin) => {
+        const isUp = coin.change >= 0;
+        const badgeClass = isUp ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200';
+        const sign = isUp ? '+' : '';
+        return `
+          <div class="p-3.5 rounded-2xl bg-amber-50/40 border border-amber-200/80 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center ${coin.color} text-lg">
+                <i class="${coin.icon}"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm text-stone-900">${coin.symbol} <span class="text-xs font-normal text-stone-500">/ USDT</span></div>
+                <div class="text-[11px] text-stone-500">${coin.name}</div>
+              </div>
+            </div>
+            <div class="text-right flex items-center gap-3">
+              <div class="font-mono font-extrabold text-sm text-stone-900">$${coin.price.toLocaleString()}</div>
+              <span class="px-2.5 py-1 rounded-xl font-mono font-bold text-xs ${badgeClass}">
+                ${sign}${coin.change}%
+              </span>
+            </div>
+          </div>
+        `;
+      };
+      if (homePreview) homePreview.innerHTML = CRYPTO_QUOTES.slice(0, 3).map(buildRow).join('');
+      if (fullList) fullList.innerHTML = CRYPTO_QUOTES.map(buildRow).join('');
+    }
+
+    function copyRawText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(successMsg || 'დაკოპირდა!', 'success');
+    }
+
+    function copyTextById(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      copyRawText(el.textContent.trim(), successMsg);
+    }
+  </script>
+</body>
+</html>
